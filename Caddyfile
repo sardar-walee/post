@@ -1,0 +1,17 @@
+daim-post.online {
+    encode gzip
+    root * /site
+    file_server
+    try_files {path} /index.html
+
+    @notStatic {
+        not path /assets/*
+    }
+
+    handle @notStatic {
+        rewrite * /index.html
+    }
+
+    # Automatic HTTPS via Let's Encrypt
+    tls admin@daim-post.online
+}
